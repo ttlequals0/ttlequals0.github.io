@@ -159,7 +159,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 31px;
+      height: 34px;
       padding: 0 10px;
       font-size: 12px;
       font-weight: 500;
@@ -176,7 +176,7 @@
     }
 
     .icon-btn.square {
-      width: 31px;
+      width: 34px;
       padding: 0;
     }
 
@@ -614,6 +614,7 @@
       justify-content: center;
       padding: 16px;
       z-index: 100;
+      overflow-y: auto;
       opacity: 0;
       pointer-events: none;
       transition: opacity 200ms ease;
@@ -625,6 +626,7 @@
     }
 
     .modal {
+      margin: auto;
       width: min(760px, 100%);
       background: var(--surface);
       border: 1px solid var(--border);
@@ -740,6 +742,8 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
+      min-height: 150px;
+      max-height: calc(100dvh - 240px);
       background: #0a0a09;
     }
 
@@ -914,13 +918,14 @@
       font-weight: 500;
       color: var(--ink-secondary);
       border-radius: var(--radius-sm);
+      border: 1px solid transparent;
       white-space: nowrap;
     }
 
     .drawer-tabs button[aria-selected="true"] {
       background: var(--surface);
       color: var(--ink);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
     .drawer-search {
@@ -1171,13 +1176,43 @@
         padding: 14px 16px 24px;
       }
 
+      /* Top bar: brand + icon buttons on row 1, both toggles on row 2 */
       .topbar {
-        gap: 10px;
+        gap: 5px 8px;
+      }
+
+      .topbar::after {
+        content: "";
+        order: 2;
+        flex-basis: 100%;
       }
 
       .controls {
-        width: 100%;
-        justify-content: space-between;
+        display: contents;
+      }
+
+      .brand {
+        margin-right: auto;
+        min-height: 44px;
+      }
+
+      .icon-btn,
+      .icon-btn.square {
+        order: 1;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+      }
+
+      .segmented {
+        order: 3;
+        flex: 1;
+        display: flex;
+      }
+
+      .segmented button {
+        flex: 1;
+        min-height: 44px;
       }
 
       .stage {
@@ -1216,12 +1251,68 @@
         gap: 10px;
       }
 
+      /* Modal header: clock + close on row 1, song details full width on row 2 */
       .modal-live-clock {
         border-right: none;
         padding-right: 0;
-        padding-bottom: 8px;
-        border-bottom: 1px solid var(--border);
-        width: calc(100% - 44px);
+        flex: 1;
+      }
+
+      .modal .close-btn {
+        order: 1;
+        width: 44px;
+        height: 44px;
+      }
+
+      .modal-heading {
+        order: 2;
+        flex: 1 0 100%;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .text-btn {
+        min-height: 44px;
+        padding: 0 14px;
+      }
+
+      /* Drawer: 44px touch targets, four tabs fit at 320px */
+      .drawer-header {
+        padding: 8px 12px 8px 20px;
+      }
+
+      .drawer .close-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .drawer-tabs {
+        padding: 8px 12px;
+      }
+
+      .drawer-tabs button {
+        flex: 1;
+        min-height: 44px;
+        padding: 0 4px;
+      }
+
+      .drawer-search input {
+        min-height: 44px;
+      }
+
+      .song-row {
+        grid-template-columns: 62px 1fr auto;
+        padding: 6px 6px 6px 10px;
+      }
+
+      .row-btn {
+        width: 44px;
+        height: 44px;
+      }
+
+      .row-btn svg {
+        width: 15px;
+        height: 15px;
       }
 
       .modal-clock-value {
@@ -1397,7 +1488,7 @@
       <button id="tab-hour" role="tab" aria-selected="true" type="button">This Hour</button>
       <button id="tab-all" role="tab" aria-selected="false" type="button">All Lyrics</button>
       <button id="tab-hourly" role="tab" aria-selected="false" type="button">24 Hours</button>
-      <button id="tab-api" role="tab" aria-selected="false" type="button">YouTube API</button>
+      <button id="tab-api" role="tab" aria-selected="false" type="button">Settings</button>
     </div>
 
     <div id="drawer-search-wrap" class="drawer-search">
