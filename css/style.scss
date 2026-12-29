@@ -224,6 +224,10 @@ ul {
 		gap: 40px;
 	}
 
+	.projects-row + .projects-row {
+		margin-top: 40px;
+	}
+
 	.project-card {
 		display: flex;
 		flex-direction: column;
